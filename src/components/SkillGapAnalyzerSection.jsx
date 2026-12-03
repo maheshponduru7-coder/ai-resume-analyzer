@@ -125,38 +125,51 @@ export default function SkillGapAnalyzerSection({
   };
 
   return (
-    <section id="skill-gap-section" className="mx-auto max-w-6xl px-6 py-12">
-      <div className="rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-900 via-slate-900/90 to-slate-950 p-6 shadow-2xl shadow-blue-950/20 sm:p-10">
+    <section id="skill-gap-section" className="mx-auto mt-14 max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 shadow-2xl sm:p-8 backdrop-blur-xl">
         
         {/* Section Header */}
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-b border-slate-800/80 pb-6">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-950/40 px-3.5 py-1 text-xs font-semibold text-indigo-400 mb-3">
-              Career Skill Gap Engine
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-950/80 text-indigo-400 border border-indigo-500/30">
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+              </span>
+              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                Resume Skill Gap Analyzer
+              </h2>
+              <span className="rounded-full bg-indigo-950/80 px-3 py-0.5 text-xs font-semibold text-indigo-300 border border-indigo-500/40">
+                Career Roadmap
+              </span>
             </div>
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Resume Skill Gap Analyzer
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-slate-400 max-w-2xl">
+            <p className="mt-2 text-sm leading-relaxed text-slate-400 max-w-2xl">
               Benchmark your resume against target industry job roles. Identify matched competencies, uncover partially covered skills with transferable prerequisites, and follow a phased learning roadmap.
             </p>
           </div>
 
-          <div className="flex shrink-0 items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3 self-start md:self-auto">
             <button
               type="button"
               onClick={() => fetchSkillGap()}
               disabled={isLoading || !resumeText}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-600 px-5 py-3 font-semibold text-white shadow-lg shadow-indigo-950/40 transition hover:from-indigo-500 hover:to-sky-500 disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-600 px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-indigo-950/40 transition hover:from-indigo-500 hover:to-sky-500 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               {isLoading ? (
                 <>
-                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                  Analyzing Gaps...
+                  <svg className="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
+                  </svg>
+                  <span>Analyzing Gaps...</span>
                 </>
               ) : (
                 <>
-                  Analyze Skill Gap
+                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                  </svg>
+                  <span>Analyze Skill Gap</span>
                 </>
               )}
             </button>
@@ -166,7 +179,7 @@ export default function SkillGapAnalyzerSection({
         {/* Target Role Selector Bar */}
         <div className="mt-8">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
-            1. Select Target Job Role
+            Select Target Job Role
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
             {STANDARD_ROLES.map((role) => {
@@ -176,14 +189,13 @@ export default function SkillGapAnalyzerSection({
                   key={role.name}
                   type="button"
                   onClick={() => handleRoleSelect(role.name)}
-                  className={`flex flex-col items-center justify-center p-3 rounded-2xl border text-center transition-all duration-200 cursor-pointer ${
+                  className={`flex flex-col items-center justify-center p-3 rounded-xl border text-center transition-all duration-200 active:scale-[0.98] cursor-pointer ${
                     isSelected
-                      ? "border-indigo-500 bg-indigo-950/60 text-white shadow-lg shadow-indigo-950/40 scale-[1.02]"
-                      : "border-slate-800 bg-slate-900/70 text-slate-400 hover:border-slate-700 hover:bg-slate-800 hover:text-slate-200"
+                      ? "border-indigo-500 bg-indigo-950/60 text-white shadow-lg shadow-indigo-950/40"
+                      : "border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700 hover:bg-slate-800 hover:text-slate-200"
                   }`}
                 >
-                  
-                  <span className="text-xs font-medium leading-tight">{role.name}</span>
+                  <span className="text-xs font-semibold leading-tight">{role.name}</span>
                 </button>
               );
             })}
@@ -191,18 +203,28 @@ export default function SkillGapAnalyzerSection({
         </div>
 
         {errorMessage && (
-          <div className="mt-6 rounded-2xl border border-red-500/40 bg-red-950/40 p-4 text-sm text-red-300">
-            Notice: {errorMessage}
+          <div className="mt-6 flex items-start gap-3 rounded-2xl border border-rose-500/40 bg-rose-950/40 p-4 text-sm text-rose-300">
+            <svg className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div>
+              <p className="font-semibold">Skill Gap Notice</p>
+              <p className="mt-1 text-xs">{errorMessage}</p>
+            </div>
           </div>
         )}
 
         {/* Empty State when no resume uploaded */}
         {!resumeText && (
-          <div className="mt-10 rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 p-10 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-950/60 text-xs font-bold uppercase tracking-wider text-indigo-400 mb-4 border border-indigo-800/60">Resume</div>
-            <h3 className="text-lg font-semibold text-white">Upload a Resume to Analyze Skill Gaps</h3>
-            <p className="mx-auto mt-2 max-w-md text-sm text-slate-400">
-              Please choose or upload a PDF resume at the top of the page. Once uploaded, select your target role to evaluate coverage and generate a personalized roadmap.
+          <div className="mt-8 rounded-2xl border border-dashed border-slate-800 bg-slate-950/40 p-8 sm:p-10 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-950/60 text-indigo-400 mb-4 border border-indigo-500/30">
+              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <h3 className="text-lg font-bold text-white tracking-tight">Upload a Resume to Analyze Skill Gaps</h3>
+            <p className="mx-auto mt-2 max-w-md text-sm text-slate-400 leading-relaxed">
+              Please upload a PDF resume at the top of the page. Once uploaded, select your target role to evaluate coverage and generate a personalized roadmap.
             </p>
           </div>
         )}
@@ -306,8 +328,11 @@ export default function SkillGapAnalyzerSection({
                     <button
                       type="button"
                       onClick={() => handleTestAts(gapData.targetRole, gapData.matchedSkills, gapData.partiallyCoveredSkills, gapData.missingSkills)}
-                      className="rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2 text-xs font-semibold text-white shadow-md transition hover:from-emerald-500 hover:to-teal-500 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2 text-xs font-semibold text-white shadow-md transition hover:from-emerald-500 hover:to-teal-500 active:scale-[0.98] cursor-pointer"
                     >
+                      <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
                       Test ATS for {gapData.targetRole}
                     </button>
                     <span className="text-xs text-slate-400">
@@ -320,39 +345,40 @@ export default function SkillGapAnalyzerSection({
             </div>
 
             {/* Navigation Tabs */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-3">
-              {[
-                { id: "OVERVIEW", label: "All Skills", count: gapData.totalRequiredSkills },
-                { id: "PARTIAL", label: "Partially Covered", count: gapData.partialCount },
-                { id: "MISSING", label: "Missing Skills", count: gapData.missingCount },
-                { id: "ROADMAP", label: "Personalized Roadmap" },
-                { id: "PROJECTS", label: "Project Suggestions" },
-                { id: "COMPARISON", label: "Compare All Roles" },
-              ].map((tab) => {
-                const isActive = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
-                      isActive
-                        ? "bg-indigo-600 text-white shadow-md shadow-indigo-950/40"
-                        : "bg-slate-900 border border-slate-800 text-slate-400 hover:bg-slate-800 hover:text-white"
-                    }`}
-                  >
-                    
-                    <span>{tab.label}</span>
-                    {typeof tab.count === "number" && (
-                      <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${
-                        isActive ? "bg-indigo-800 text-white" : "bg-slate-800 text-slate-300"
-                      }`}>
-                        {tab.count}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
+            <div className="border-b border-slate-800 pb-4">
+              <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-800 bg-slate-950 p-1">
+                {[
+                  { id: "OVERVIEW", label: "All Skills", count: gapData.totalRequiredSkills },
+                  { id: "PARTIAL", label: "Partially Covered", count: gapData.partialCount },
+                  { id: "MISSING", label: "Missing Skills", count: gapData.missingCount },
+                  { id: "ROADMAP", label: "Roadmap" },
+                  { id: "PROJECTS", label: "Projects" },
+                  { id: "COMPARISON", label: "Compare Roles" },
+                ].map((tab) => {
+                  const isActive = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
+                        isActive
+                          ? "bg-indigo-600 text-white shadow font-semibold"
+                          : "text-slate-400 hover:text-white"
+                      }`}
+                    >
+                      <span>{tab.label}</span>
+                      {typeof tab.count === "number" && (
+                        <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-semibold ${
+                          isActive ? "bg-indigo-800 text-white" : "bg-slate-800 text-slate-300"
+                        }`}>
+                          {tab.count}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             {/* TAB CONTENT 1: OVERVIEW (ALL SKILLS) */}
@@ -361,7 +387,7 @@ export default function SkillGapAnalyzerSection({
                 
                 {/* Matched Section */}
                 <div>
-                  <h4 className="text-sm font-semibold uppercase tracking-wider text-emerald-400 flex items-center gap-2 mb-3">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-emerald-400 flex items-center gap-2 mb-3">
                     Directly Matched Skills ({gapData.matchedCount})
                   </h4>
                   {gapData.matchedSkills.length === 0 ? (
@@ -371,13 +397,12 @@ export default function SkillGapAnalyzerSection({
                       {gapData.matchedSkills.map((s) => (
                         <div
                           key={s.name}
-                          className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-950/30 px-3.5 py-2 text-xs font-medium text-emerald-300"
+                          className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-950/30 px-3 py-1.5 text-xs font-medium text-emerald-300"
                         >
-                          <span className="text-emerald-400 text-[10px] font-semibold uppercase">[Matched]</span>
+                          <svg className="h-3.5 w-3.5 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
+                          </svg>
                           <span>{s.name}</span>
-                          <span className="rounded bg-emerald-900/60 px-1.5 py-0.5 text-[10px] text-emerald-300">
-                            Verified
-                          </span>
                         </div>
                       ))}
                     </div>
@@ -587,7 +612,9 @@ export default function SkillGapAnalyzerSection({
                           <ul className="space-y-1.5">
                             {phase.actionItems.map((item, idx) => (
                               <li key={idx} className="flex items-start gap-2 text-xs text-slate-300">
-                                <span className="text-indigo-400 mt-0.5">-</span>
+                                <svg className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                                </svg>
                                 <span>{item}</span>
                               </li>
                             ))}
@@ -654,10 +681,12 @@ export default function SkillGapAnalyzerSection({
                           <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1.5">
                             Key Deliverables:
                           </span>
-                          <ul className="space-y-1 text-xs text-slate-300">
+                          <ul className="space-y-1.5 text-xs text-slate-300">
                             {proj.keyFeatures.map((feat, fIdx) => (
-                              <li key={fIdx} className="flex items-start gap-1.5">
-                                <span className="text-emerald-400 font-semibold text-xs">[Done]</span>
+                              <li key={fIdx} className="flex items-start gap-2">
+                                <svg className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
+                                </svg>
                                 <span>{feat}</span>
                               </li>
                             ))}

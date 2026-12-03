@@ -160,6 +160,7 @@ export default function ResumeBuilderSection({
   const [viewMode, setViewMode] = useState("split"); // split, editor, preview
   const [isSaving, setIsSaving] = useState(false);
   const [saveStatus, setSaveStatus] = useState("");
+  const [builderError, setBuilderError] = useState("");
   const [activeAccordion, setActiveAccordion] = useState("personal");
 
   // Save to localStorage on change
@@ -462,9 +463,10 @@ export default function ResumeBuilderSection({
 
   // Trigger ATS check with built resume
   const handleAnalyzeAts = () => {
+    setBuilderError("");
     const atsText = convertResumeDataToAtsText(resumeData);
     if (!atsText || !atsText.trim()) {
-      alert("Please enter some information in the resume builder before analyzing ATS score.");
+      setBuilderError("Please enter some resume details in the builder form before analyzing your ATS score.");
       return;
     }
     if (onCheckAtsScore) {
@@ -495,20 +497,27 @@ export default function ResumeBuilderSection({
   };
 
   return (
-    <section id="resume-builder-section" className="mx-auto max-w-7xl px-4 sm:px-6 py-12">
-      <div className="rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-900 via-slate-900/90 to-slate-950 p-5 sm:p-8 shadow-2xl shadow-blue-950/20">
+    <section id="resume-builder-section" className="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-5 sm:p-8 shadow-2xl backdrop-blur-xl">
         
         {/* Header Bar */}
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between border-b border-slate-800 pb-6">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between border-b border-slate-800/80 pb-6">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-950/40 px-3.5 py-1 text-xs font-semibold text-blue-400 mb-2">
-              Professional Resume Builder
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-950/80 text-blue-400 border border-blue-500/30">
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+              </span>
+              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                Professional Resume Builder
+              </h2>
+              <span className="rounded-full bg-blue-950/80 px-3 py-0.5 text-xs font-semibold text-blue-300 border border-blue-500/40">
+                ATS-Ready Editor
+              </span>
             </div>
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Create an ATS-Friendly Resume
-            </h2>
-            <p className="mt-1.5 text-sm text-slate-400 max-w-2xl">
-              Design a professional, recruiter-approved resume from scratch. Live preview changes instantly, switch templates, test ATS compatibility, and download high-resolution PDFs.
+            <p className="mt-2 text-sm text-slate-400 max-w-2xl leading-relaxed">
+              Design a professional, recruiter-approved resume from scratch. Live preview updates instantly as you type, switch templates, test ATS compatibility, and download PDFs.
             </p>
           </div>
 
@@ -518,31 +527,40 @@ export default function ResumeBuilderSection({
               type="button"
               onClick={handleSaveDraft}
               disabled={isSaving}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-blue-500/40 bg-blue-950/60 px-4 py-2.5 text-xs font-semibold text-blue-300 transition hover:bg-blue-900/60 hover:text-white cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-blue-500/40 bg-blue-950/60 px-4 py-2.5 text-xs font-semibold text-blue-300 transition hover:bg-blue-900/60 hover:text-white active:scale-[0.98] disabled:opacity-50 cursor-pointer"
             >
-              {isSaving ? "Saving..." : "Save Draft"}
+              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+              </svg>
+              <span>{isSaving ? "Saving..." : "Save Draft"}</span>
             </button>
 
             <button
               type="button"
               onClick={handleAnalyzeAts}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2.5 text-xs font-semibold text-white shadow-md transition hover:from-emerald-500 hover:to-teal-500 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-emerald-950/30 transition hover:from-emerald-500 hover:to-teal-500 active:scale-[0.98] cursor-pointer"
             >
-              Check ATS Score
+              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Check ATS Score</span>
             </button>
 
             <button
               type="button"
               onClick={handleDownloadPdf}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-md transition hover:from-blue-500 hover:to-indigo-500 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-blue-950/30 transition hover:from-blue-500 hover:to-indigo-500 active:scale-[0.98] cursor-pointer"
             >
-              Download PDF
+              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Download PDF</span>
             </button>
 
             <button
               type="button"
               onClick={handleLoadSample}
-              className="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2.5 text-xs font-medium text-slate-300 transition hover:bg-slate-700 hover:text-white cursor-pointer"
+              className="rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:bg-slate-700 hover:text-white active:scale-[0.98] cursor-pointer"
             >
               Sample Data
             </button>
@@ -550,7 +568,7 @@ export default function ResumeBuilderSection({
             <button
               type="button"
               onClick={handleClear}
-              className="rounded-xl border border-red-500/30 bg-red-950/20 px-3 py-2.5 text-xs font-medium text-red-400 transition hover:bg-red-500/20 cursor-pointer"
+              className="rounded-xl border border-rose-500/30 bg-rose-950/20 px-3.5 py-2.5 text-xs font-medium text-rose-300 transition hover:bg-rose-900/40 hover:text-white active:scale-[0.98] cursor-pointer"
             >
               Clear
             </button>
@@ -558,40 +576,66 @@ export default function ResumeBuilderSection({
         </div>
 
         {saveStatus && (
-          <div className="mt-4 rounded-xl border border-emerald-500/40 bg-emerald-950/40 p-3 text-xs text-emerald-300 transition">
-            {saveStatus}
+          <div className="mt-5 flex items-center gap-2.5 rounded-2xl border border-emerald-500/40 bg-emerald-950/40 px-4 py-3 text-xs font-medium text-emerald-300 transition">
+            <svg className="h-4 w-4 shrink-0 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>{saveStatus}</span>
+          </div>
+        )}
+
+        {builderError && (
+          <div className="mt-5 flex items-center justify-between gap-2.5 rounded-2xl border border-rose-500/40 bg-rose-950/40 px-4 py-3 text-xs font-medium text-rose-300 transition">
+            <div className="flex items-center gap-2.5">
+              <svg className="h-4 w-4 shrink-0 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>{builderError}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setBuilderError("")}
+              className="text-rose-400 hover:text-white cursor-pointer"
+              aria-label="Dismiss error"
+            >
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
           </div>
         )}
 
         {/* Controls Bar: Templates & View Modes */}
-        <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800/80 pb-4">
+        <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800/80 pb-5">
           {/* Templates */}
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1">
-              Template:
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Template
             </span>
-            {[
-              { id: "modern", name: "Modern Slate", badge: "Tech & Corporate" },
-              { id: "classic", name: "Classic Corporate", badge: "Traditional Serif" },
-              { id: "tech", name: "Tech Minimalist", badge: "Engineering Focus" },
-            ].map((tmpl) => (
-              <button
-                key={tmpl.id}
-                type="button"
-                onClick={() => setActiveTemplate(tmpl.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer ${
-                  activeTemplate === tmpl.id
-                    ? "bg-blue-600 text-white shadow-md shadow-blue-950/40 border border-blue-400/40"
-                    : "bg-slate-900 border border-slate-800 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
-                }`}
-              >
-                {tmpl.name}
-              </button>
-            ))}
+            <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-800 bg-slate-950 p-1">
+              {[
+                { id: "modern", name: "Modern Slate" },
+                { id: "classic", name: "Classic Corporate" },
+                { id: "tech", name: "Tech Minimalist" },
+              ].map((tmpl) => (
+                <button
+                  key={tmpl.id}
+                  type="button"
+                  onClick={() => setActiveTemplate(tmpl.id)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
+                    activeTemplate === tmpl.id
+                      ? "bg-blue-600 text-white shadow font-semibold"
+                      : "text-slate-400 hover:text-white"
+                  }`}
+                >
+                  {tmpl.name}
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* View Mode Toggle */}
-          <div className="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 w-fit">
+          <div className="inline-flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 w-fit">
             {[
               { id: "split", label: "Split View" },
               { id: "editor", label: "Editor Only" },
@@ -601,13 +645,13 @@ export default function ResumeBuilderSection({
                 key={mode.id}
                 type="button"
                 onClick={() => setViewMode(mode.id)}
-                className={`px-3 py-1 text-xs font-medium rounded-lg transition cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition cursor-pointer ${
                   viewMode === mode.id
-                    ? "bg-blue-600 text-white"
+                    ? "bg-blue-600 text-white shadow font-semibold"
                     : "text-slate-400 hover:text-white"
                 }`}
               >
-                 {mode.label}
+                {mode.label}
               </button>
             ))}
           </div>
@@ -621,19 +665,22 @@ export default function ResumeBuilderSection({
             <div className={`${viewMode === "split" ? "lg:col-span-6" : "lg:col-span-12"} space-y-4`}>
               
               {/* Section 1: Personal Information */}
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 overflow-hidden">
+              <div className="rounded-2xl border border-slate-800 bg-slate-950/60 overflow-hidden transition">
                 <button
                   type="button"
                   onClick={() => setActiveAccordion(activeAccordion === "personal" ? "" : "personal")}
-                  className="w-full flex items-center justify-between p-4 text-left font-semibold text-white hover:bg-slate-800/50 transition cursor-pointer"
+                  className="w-full flex items-center justify-between p-4 text-left text-sm font-semibold text-white hover:bg-slate-800/50 transition cursor-pointer"
                 >
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2.5">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-blue-950 text-blue-400 text-xs font-bold border border-blue-500/30">1</span>
                     Personal Information & Contact
                   </span>
-                  <span className="text-slate-400">{activeAccordion === "personal" ? "−" : "+"}</span>
+                  <svg className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${activeAccordion === "personal" ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                  </svg>
                 </button>
                 {activeAccordion === "personal" && (
-                  <div className="p-4 pt-0 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="p-4 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
                       <label className="block text-xs font-medium text-slate-300 mb-1">Full Name *</label>
                       <input
@@ -641,7 +688,7 @@ export default function ResumeBuilderSection({
                         value={resumeData.personalInfo?.fullName || ""}
                         onChange={(e) => updatePersonalInfo("fullName", e.target.value)}
                         placeholder="e.g. Alex Mercer"
-                        className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none"
+                        className="w-full rounded-xl border border-slate-700/80 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                       />
                     </div>
                     <div>
@@ -651,7 +698,7 @@ export default function ResumeBuilderSection({
                         value={resumeData.personalInfo?.title || ""}
                         onChange={(e) => updatePersonalInfo("title", e.target.value)}
                         placeholder="e.g. Full Stack Software Engineer"
-                        className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none"
+                        className="w-full rounded-xl border border-slate-700/80 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                       />
                     </div>
                     <div>
@@ -661,7 +708,7 @@ export default function ResumeBuilderSection({
                         value={resumeData.personalInfo?.email || ""}
                         onChange={(e) => updatePersonalInfo("email", e.target.value)}
                         placeholder="alex.mercer@example.com"
-                        className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none"
+                        className="w-full rounded-xl border border-slate-700/80 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                       />
                     </div>
                     <div>
@@ -671,7 +718,7 @@ export default function ResumeBuilderSection({
                         value={resumeData.personalInfo?.phone || ""}
                         onChange={(e) => updatePersonalInfo("phone", e.target.value)}
                         placeholder="+1 (555) 234-5678"
-                        className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none"
+                        className="w-full rounded-xl border border-slate-700/80 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                       />
                     </div>
                     <div>
@@ -681,7 +728,7 @@ export default function ResumeBuilderSection({
                         value={resumeData.personalInfo?.location || ""}
                         onChange={(e) => updatePersonalInfo("location", e.target.value)}
                         placeholder="San Francisco, CA"
-                        className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none"
+                        className="w-full rounded-xl border border-slate-700/80 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                       />
                     </div>
                     <div>
@@ -691,7 +738,7 @@ export default function ResumeBuilderSection({
                         value={resumeData.personalInfo?.linkedin || ""}
                         onChange={(e) => updatePersonalInfo("linkedin", e.target.value)}
                         placeholder="linkedin.com/in/alexmercer"
-                        className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none"
+                        className="w-full rounded-xl border border-slate-700/80 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                       />
                     </div>
                     <div>
@@ -701,7 +748,7 @@ export default function ResumeBuilderSection({
                         value={resumeData.personalInfo?.github || ""}
                         onChange={(e) => updatePersonalInfo("github", e.target.value)}
                         placeholder="github.com/alexmercer"
-                        className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none"
+                        className="w-full rounded-xl border border-slate-700/80 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                       />
                     </div>
                     <div>
@@ -711,7 +758,7 @@ export default function ResumeBuilderSection({
                         value={resumeData.personalInfo?.website || ""}
                         onChange={(e) => updatePersonalInfo("website", e.target.value)}
                         placeholder="https://alexmercer.dev"
-                        className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none"
+                        className="w-full rounded-xl border border-slate-700/80 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                       />
                     </div>
                   </div>
@@ -719,47 +766,53 @@ export default function ResumeBuilderSection({
               </div>
 
               {/* Section 2: Professional Summary */}
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 overflow-hidden">
+              <div className="rounded-2xl border border-slate-800 bg-slate-950/60 overflow-hidden transition">
                 <button
                   type="button"
                   onClick={() => setActiveAccordion(activeAccordion === "summary" ? "" : "summary")}
-                  className="w-full flex items-center justify-between p-4 text-left font-semibold text-white hover:bg-slate-800/50 transition cursor-pointer"
+                  className="w-full flex items-center justify-between p-4 text-left text-sm font-semibold text-white hover:bg-slate-800/50 transition cursor-pointer"
                 >
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2.5">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-blue-950 text-blue-400 text-xs font-bold border border-blue-500/30">2</span>
                     Career Objective & Summary
                   </span>
-                  <span className="text-slate-400">{activeAccordion === "summary" ? "−" : "+"}</span>
+                  <svg className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${activeAccordion === "summary" ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                  </svg>
                 </button>
                 {activeAccordion === "summary" && (
-                  <div className="p-4 pt-0 border-t border-slate-800/80">
+                  <div className="p-4 border-t border-slate-800/80">
                     <p className="text-[11px] text-slate-400 mb-2">
-                      2-4 concise sentences highlighting years of experience, primary tech stack, and quantifiable achievements.
+                      2–4 concise sentences highlighting years of experience, primary tech stack, and quantifiable achievements.
                     </p>
                     <textarea
                       rows={4}
                       value={resumeData.summary || ""}
                       onChange={(e) => setResumeData((prev) => ({ ...prev, summary: e.target.value }))}
                       placeholder="e.g. Results-driven Software Engineer with 4+ years of experience designing and deploying scalable web applications..."
-                      className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none leading-relaxed"
+                      className="w-full rounded-xl border border-slate-700/80 bg-slate-900 p-3.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 leading-relaxed"
                     />
                   </div>
                 )}
               </div>
 
               {/* Section 3: Technical Skills */}
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 overflow-hidden">
+              <div className="rounded-2xl border border-slate-800 bg-slate-950/60 overflow-hidden transition">
                 <button
                   type="button"
                   onClick={() => setActiveAccordion(activeAccordion === "skills" ? "" : "skills")}
-                  className="w-full flex items-center justify-between p-4 text-left font-semibold text-white hover:bg-slate-800/50 transition cursor-pointer"
+                  className="w-full flex items-center justify-between p-4 text-left text-sm font-semibold text-white hover:bg-slate-800/50 transition cursor-pointer"
                 >
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2.5">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-blue-950 text-blue-400 text-xs font-bold border border-blue-500/30">3</span>
                     Technical Skills
                   </span>
-                  <span className="text-slate-400">{activeAccordion === "skills" ? "−" : "+"}</span>
+                  <svg className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${activeAccordion === "skills" ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                  </svg>
                 </button>
                 {activeAccordion === "skills" && (
-                  <div className="p-4 pt-0 border-t border-slate-800/80 space-y-3">
+                  <div className="p-4 border-t border-slate-800/80 space-y-3">
                     <div>
                       <label className="block text-xs font-medium text-slate-300 mb-1">Programming Languages</label>
                       <input
@@ -767,7 +820,7 @@ export default function ResumeBuilderSection({
                         value={resumeData.skills?.languages || ""}
                         onChange={(e) => updateSkills("languages", e.target.value)}
                         placeholder="Java, JavaScript, TypeScript, Python, SQL"
-                        className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none"
+                        className="w-full rounded-xl border border-slate-700/80 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                       />
                     </div>
                     <div>
@@ -777,7 +830,7 @@ export default function ResumeBuilderSection({
                         value={resumeData.skills?.frameworks || ""}
                         onChange={(e) => updateSkills("frameworks", e.target.value)}
                         placeholder="Spring Boot, React, Node.js, Express, Tailwind CSS"
-                        className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none"
+                        className="w-full rounded-xl border border-slate-700/80 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                       />
                     </div>
                     <div>
@@ -787,7 +840,7 @@ export default function ResumeBuilderSection({
                         value={resumeData.skills?.databases || ""}
                         onChange={(e) => updateSkills("databases", e.target.value)}
                         placeholder="MySQL, PostgreSQL, MongoDB, Redis"
-                        className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none"
+                        className="w-full rounded-xl border border-slate-700/80 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                       />
                     </div>
                     <div>
@@ -797,7 +850,7 @@ export default function ResumeBuilderSection({
                         value={resumeData.skills?.tools || ""}
                         onChange={(e) => updateSkills("tools", e.target.value)}
                         placeholder="Docker, Kubernetes, Git, GitHub, Linux, AWS, CI/CD"
-                        className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none"
+                        className="w-full rounded-xl border border-slate-700/80 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                       />
                     </div>
                     <div>
@@ -807,7 +860,7 @@ export default function ResumeBuilderSection({
                         value={resumeData.skills?.competencies || ""}
                         onChange={(e) => updateSkills("competencies", e.target.value)}
                         placeholder="Microservices, RESTful APIs, OOP, Data Structures, Unit Testing"
-                        className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none"
+                        className="w-full rounded-xl border border-slate-700/80 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                       />
                     </div>
                   </div>
@@ -815,27 +868,30 @@ export default function ResumeBuilderSection({
               </div>
 
               {/* Section 4: Work Experience */}
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 overflow-hidden">
+              <div className="rounded-2xl border border-slate-800 bg-slate-950/60 overflow-hidden transition">
                 <button
                   type="button"
                   onClick={() => setActiveAccordion(activeAccordion === "experience" ? "" : "experience")}
-                  className="w-full flex items-center justify-between p-4 text-left font-semibold text-white hover:bg-slate-800/50 transition cursor-pointer"
+                  className="w-full flex items-center justify-between p-4 text-left text-sm font-semibold text-white hover:bg-slate-800/50 transition cursor-pointer"
                 >
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2.5">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-blue-950 text-blue-400 text-xs font-bold border border-blue-500/30">4</span>
                     Work Experience ({resumeData.experience?.length || 0})
                   </span>
-                  <span className="text-slate-400">{activeAccordion === "experience" ? "−" : "+"}</span>
+                  <svg className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${activeAccordion === "experience" ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                  </svg>
                 </button>
                 {activeAccordion === "experience" && (
-                  <div className="p-4 pt-0 border-t border-slate-800/80 space-y-4">
+                  <div className="p-4 border-t border-slate-800/80 space-y-4">
                     {resumeData.experience?.map((exp, idx) => (
-                      <div key={exp.id} className="rounded-xl border border-slate-700/80 bg-slate-950/60 p-4 space-y-3">
+                      <div key={exp.id} className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-bold text-blue-400">Experience #{idx + 1}</span>
                           <button
                             type="button"
                             onClick={() => deleteExperience(exp.id)}
-                            className="text-xs text-red-400 hover:text-red-300 cursor-pointer"
+                            className="text-xs font-medium text-rose-400 hover:text-rose-300 cursor-pointer transition"
                           >
                             Remove
                           </button>
@@ -849,7 +905,7 @@ export default function ResumeBuilderSection({
                               value={exp.jobTitle || ""}
                               onChange={(e) => updateExperience(exp.id, "jobTitle", e.target.value)}
                               placeholder="e.g. Senior Software Engineer"
-                              className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-blue-500 outline-none"
+                              className="w-full rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                             />
                           </div>
                           <div>
@@ -859,7 +915,7 @@ export default function ResumeBuilderSection({
                               value={exp.company || ""}
                               onChange={(e) => updateExperience(exp.id, "company", e.target.value)}
                               placeholder="e.g. TechCorp"
-                              className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-blue-500 outline-none"
+                              className="w-full rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                             />
                           </div>
                           <div>
@@ -869,7 +925,7 @@ export default function ResumeBuilderSection({
                               value={exp.location || ""}
                               onChange={(e) => updateExperience(exp.id, "location", e.target.value)}
                               placeholder="e.g. San Francisco, CA"
-                              className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-blue-500 outline-none"
+                              className="w-full rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                             />
                           </div>
                           <div className="grid grid-cols-2 gap-2">
@@ -880,7 +936,7 @@ export default function ResumeBuilderSection({
                                 value={exp.startDate || ""}
                                 onChange={(e) => updateExperience(exp.id, "startDate", e.target.value)}
                                 placeholder="2022"
-                                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-blue-500 outline-none"
+                                className="w-full rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                               />
                             </div>
                             <div>
@@ -891,7 +947,7 @@ export default function ResumeBuilderSection({
                                 value={exp.isCurrent ? "Present" : exp.endDate || ""}
                                 onChange={(e) => updateExperience(exp.id, "endDate", e.target.value)}
                                 placeholder="Present"
-                                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-blue-500 outline-none disabled:opacity-50"
+                                className="w-full rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 disabled:opacity-50"
                               />
                             </div>
                           </div>
@@ -899,27 +955,30 @@ export default function ResumeBuilderSection({
 
                         {/* Bullet points */}
                         <div>
-                          <label className="block text-[11px] font-medium text-slate-300 mb-1">
+                          <label className="block text-[11px] font-medium text-slate-300 mb-1.5">
                             Key Achievements & Responsibilities (Action Verb + Impact)
                           </label>
                           <div className="space-y-2">
                             {(exp.bullets || [""]).map((bullet, bIdx) => (
                               <div key={bIdx} className="flex items-center gap-2">
-                                <span className="text-slate-500 text-xs">-</span>
+                                <span className="h-1.5 w-1.5 rounded-full bg-slate-500 shrink-0" />
                                 <input
                                   type="text"
                                   value={bullet}
                                   onChange={(e) => updateExperienceBullet(exp.id, bIdx, e.target.value)}
                                   placeholder="e.g. Architected microservices backend in Spring Boot, reducing API response latency by 35%."
-                                  className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-blue-500 outline-none"
+                                  className="flex-1 rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                                 />
                                 <button
                                   type="button"
                                   onClick={() => deleteExperienceBullet(exp.id, bIdx)}
-                                  className="text-xs text-slate-500 hover:text-red-400 cursor-pointer px-1"
+                                  className="rounded-lg p-1 text-slate-500 hover:bg-slate-800 hover:text-rose-400 cursor-pointer transition"
                                   title="Delete bullet"
+                                  aria-label="Delete bullet"
                                 >
-                                  ×
+                                  <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                                  </svg>
                                 </button>
                               </div>
                             ))}
@@ -927,7 +986,7 @@ export default function ResumeBuilderSection({
                           <button
                             type="button"
                             onClick={() => addExperienceBullet(exp.id)}
-                            className="mt-2 text-xs text-blue-400 hover:text-blue-300 font-medium cursor-pointer"
+                            className="mt-2.5 text-xs text-blue-400 hover:text-blue-300 font-medium cursor-pointer transition"
                           >
                             + Add Achievement Bullet
                           </button>
@@ -938,7 +997,7 @@ export default function ResumeBuilderSection({
                     <button
                       type="button"
                       onClick={addExperience}
-                      className="w-full py-2.5 rounded-xl border border-dashed border-slate-700 bg-slate-950/40 text-xs font-semibold text-blue-400 hover:bg-slate-900 hover:border-blue-500 transition cursor-pointer"
+                      className="w-full py-2.5 rounded-xl border border-dashed border-slate-700 bg-slate-900/40 text-xs font-semibold text-blue-400 hover:bg-slate-900 hover:border-blue-500 transition cursor-pointer"
                     >
                       + Add Work Experience Entry
                     </button>
@@ -947,27 +1006,30 @@ export default function ResumeBuilderSection({
               </div>
 
               {/* Section 5: Education */}
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 overflow-hidden">
+              <div className="rounded-2xl border border-slate-800 bg-slate-950/60 overflow-hidden transition">
                 <button
                   type="button"
                   onClick={() => setActiveAccordion(activeAccordion === "education" ? "" : "education")}
-                  className="w-full flex items-center justify-between p-4 text-left font-semibold text-white hover:bg-slate-800/50 transition cursor-pointer"
+                  className="w-full flex items-center justify-between p-4 text-left text-sm font-semibold text-white hover:bg-slate-800/50 transition cursor-pointer"
                 >
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2.5">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-blue-950 text-blue-400 text-xs font-bold border border-blue-500/30">5</span>
                     Education ({resumeData.education?.length || 0})
                   </span>
-                  <span className="text-slate-400">{activeAccordion === "education" ? "−" : "+"}</span>
+                  <svg className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${activeAccordion === "education" ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                  </svg>
                 </button>
                 {activeAccordion === "education" && (
-                  <div className="p-4 pt-0 border-t border-slate-800/80 space-y-4">
+                  <div className="p-4 border-t border-slate-800/80 space-y-4">
                     {resumeData.education?.map((edu, idx) => (
-                      <div key={edu.id} className="rounded-xl border border-slate-700/80 bg-slate-950/60 p-4 space-y-3">
+                      <div key={edu.id} className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-bold text-blue-400">Education #{idx + 1}</span>
                           <button
                             type="button"
                             onClick={() => deleteEducation(edu.id)}
-                            className="text-xs text-red-400 hover:text-red-300 cursor-pointer"
+                            className="text-xs font-medium text-rose-400 hover:text-rose-300 cursor-pointer transition"
                           >
                             Remove
                           </button>
@@ -981,7 +1043,7 @@ export default function ResumeBuilderSection({
                               value={edu.degree || ""}
                               onChange={(e) => updateEducation(edu.id, "degree", e.target.value)}
                               placeholder="e.g. Bachelor of Science"
-                              className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-blue-500 outline-none"
+                              className="w-full rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                             />
                           </div>
                           <div>
@@ -991,7 +1053,7 @@ export default function ResumeBuilderSection({
                               value={edu.field || ""}
                               onChange={(e) => updateEducation(edu.id, "field", e.target.value)}
                               placeholder="e.g. Computer Science"
-                              className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-blue-500 outline-none"
+                              className="w-full rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                             />
                           </div>
                           <div>
@@ -1001,7 +1063,7 @@ export default function ResumeBuilderSection({
                               value={edu.institution || ""}
                               onChange={(e) => updateEducation(edu.id, "institution", e.target.value)}
                               placeholder="e.g. Stanford University"
-                              className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-blue-500 outline-none"
+                              className="w-full rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                             />
                           </div>
                           <div className="grid grid-cols-2 gap-2">
@@ -1012,7 +1074,7 @@ export default function ResumeBuilderSection({
                                 value={edu.year || ""}
                                 onChange={(e) => updateEducation(edu.id, "year", e.target.value)}
                                 placeholder="2018 - 2022"
-                                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-blue-500 outline-none"
+                                className="w-full rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                               />
                             </div>
                             <div>
@@ -1022,7 +1084,7 @@ export default function ResumeBuilderSection({
                                 value={edu.gpa || ""}
                                 onChange={(e) => updateEducation(edu.id, "gpa", e.target.value)}
                                 placeholder="3.8 / 4.0"
-                                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-blue-500 outline-none"
+                                className="w-full rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                               />
                             </div>
                           </div>
@@ -1033,7 +1095,7 @@ export default function ResumeBuilderSection({
                     <button
                       type="button"
                       onClick={addEducation}
-                      className="w-full py-2.5 rounded-xl border border-dashed border-slate-700 bg-slate-950/40 text-xs font-semibold text-blue-400 hover:bg-slate-900 hover:border-blue-500 transition cursor-pointer"
+                      className="w-full py-2.5 rounded-xl border border-dashed border-slate-700 bg-slate-900/40 text-xs font-semibold text-blue-400 hover:bg-slate-900 hover:border-blue-500 transition cursor-pointer"
                     >
                       + Add Education Entry
                     </button>
@@ -1042,27 +1104,30 @@ export default function ResumeBuilderSection({
               </div>
 
               {/* Section 6: Projects */}
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 overflow-hidden">
+              <div className="rounded-2xl border border-slate-800 bg-slate-950/60 overflow-hidden transition">
                 <button
                   type="button"
                   onClick={() => setActiveAccordion(activeAccordion === "projects" ? "" : "projects")}
-                  className="w-full flex items-center justify-between p-4 text-left font-semibold text-white hover:bg-slate-800/50 transition cursor-pointer"
+                  className="w-full flex items-center justify-between p-4 text-left text-sm font-semibold text-white hover:bg-slate-800/50 transition cursor-pointer"
                 >
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2.5">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-blue-950 text-blue-400 text-xs font-bold border border-blue-500/30">6</span>
                     Projects ({resumeData.projects?.length || 0})
                   </span>
-                  <span className="text-slate-400">{activeAccordion === "projects" ? "−" : "+"}</span>
+                  <svg className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${activeAccordion === "projects" ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                  </svg>
                 </button>
                 {activeAccordion === "projects" && (
-                  <div className="p-4 pt-0 border-t border-slate-800/80 space-y-4">
+                  <div className="p-4 border-t border-slate-800/80 space-y-4">
                     {resumeData.projects?.map((proj, idx) => (
-                      <div key={proj.id} className="rounded-xl border border-slate-700/80 bg-slate-950/60 p-4 space-y-3">
+                      <div key={proj.id} className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-bold text-blue-400">Project #{idx + 1}</span>
                           <button
                             type="button"
                             onClick={() => deleteProject(proj.id)}
-                            className="text-xs text-red-400 hover:text-red-300 cursor-pointer"
+                            className="text-xs font-medium text-rose-400 hover:text-rose-300 cursor-pointer transition"
                           >
                             Remove
                           </button>
@@ -1076,7 +1141,7 @@ export default function ResumeBuilderSection({
                               value={proj.title || ""}
                               onChange={(e) => updateProject(proj.id, "title", e.target.value)}
                               placeholder="e.g. Microservices E-Commerce"
-                              className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-blue-500 outline-none"
+                              className="w-full rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                             />
                           </div>
                           <div>
@@ -1086,7 +1151,7 @@ export default function ResumeBuilderSection({
                               value={proj.techStack || ""}
                               onChange={(e) => updateProject(proj.id, "techStack", e.target.value)}
                               placeholder="Java, Spring Boot, React, Docker"
-                              className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-blue-500 outline-none"
+                              className="w-full rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                             />
                           </div>
                           <div className="sm:col-span-2">
@@ -1096,33 +1161,37 @@ export default function ResumeBuilderSection({
                               value={proj.link || ""}
                               onChange={(e) => updateProject(proj.id, "link", e.target.value)}
                               placeholder="https://github.com/alexmercer/project"
-                              className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-blue-500 outline-none"
+                              className="w-full rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                             />
                           </div>
                         </div>
 
                         {/* Project bullet points */}
                         <div>
-                          <label className="block text-[11px] font-medium text-slate-300 mb-1">
+                          <label className="block text-[11px] font-medium text-slate-300 mb-1.5">
                             Key Deliverables / Contributions
                           </label>
                           <div className="space-y-2">
                             {(proj.bullets || [""]).map((bullet, bIdx) => (
                               <div key={bIdx} className="flex items-center gap-2">
-                                <span className="text-slate-500 text-xs">-</span>
+                                <span className="h-1.5 w-1.5 rounded-full bg-slate-500 shrink-0" />
                                 <input
                                   type="text"
                                   value={bullet}
                                   onChange={(e) => updateProjectBullet(proj.id, bIdx, e.target.value)}
                                   placeholder="e.g. Engineered asynchronous event queuing reducing order wait times by 50%."
-                                  className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-blue-500 outline-none"
+                                  className="flex-1 rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                                 />
                                 <button
                                   type="button"
                                   onClick={() => deleteProjectBullet(proj.id, bIdx)}
-                                  className="text-xs text-slate-500 hover:text-red-400 cursor-pointer px-1"
+                                  className="rounded-lg p-1 text-slate-500 hover:bg-slate-800 hover:text-rose-400 cursor-pointer transition"
+                                  title="Delete bullet"
+                                  aria-label="Delete bullet"
                                 >
-                                  ×
+                                  <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                                  </svg>
                                 </button>
                               </div>
                             ))}
@@ -1130,7 +1199,7 @@ export default function ResumeBuilderSection({
                           <button
                             type="button"
                             onClick={() => addProjectBullet(proj.id)}
-                            className="mt-2 text-xs text-blue-400 hover:text-blue-300 font-medium cursor-pointer"
+                            className="mt-2.5 text-xs text-blue-400 hover:text-blue-300 font-medium cursor-pointer transition"
                           >
                             + Add Contribution Bullet
                           </button>
@@ -1141,7 +1210,7 @@ export default function ResumeBuilderSection({
                     <button
                       type="button"
                       onClick={addProject}
-                      className="w-full py-2.5 rounded-xl border border-dashed border-slate-700 bg-slate-950/40 text-xs font-semibold text-blue-400 hover:bg-slate-900 hover:border-blue-500 transition cursor-pointer"
+                      className="w-full py-2.5 rounded-xl border border-dashed border-slate-700 bg-slate-900/40 text-xs font-semibold text-blue-400 hover:bg-slate-900 hover:border-blue-500 transition cursor-pointer"
                     >
                       + Add Project Entry
                     </button>
@@ -1150,33 +1219,36 @@ export default function ResumeBuilderSection({
               </div>
 
               {/* Section 7: Certifications */}
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 overflow-hidden">
+              <div className="rounded-2xl border border-slate-800 bg-slate-950/60 overflow-hidden transition">
                 <button
                   type="button"
                   onClick={() => setActiveAccordion(activeAccordion === "certifications" ? "" : "certifications")}
-                  className="w-full flex items-center justify-between p-4 text-left font-semibold text-white hover:bg-slate-800/50 transition cursor-pointer"
+                  className="w-full flex items-center justify-between p-4 text-left text-sm font-semibold text-white hover:bg-slate-800/50 transition cursor-pointer"
                 >
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2.5">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-blue-950 text-blue-400 text-xs font-bold border border-blue-500/30">7</span>
                     Certifications ({resumeData.certifications?.length || 0})
                   </span>
-                  <span className="text-slate-400">{activeAccordion === "certifications" ? "−" : "+"}</span>
+                  <svg className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${activeAccordion === "certifications" ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                  </svg>
                 </button>
                 {activeAccordion === "certifications" && (
-                  <div className="p-4 pt-0 border-t border-slate-800/80 space-y-3">
+                  <div className="p-4 border-t border-slate-800/80 space-y-3">
                     {resumeData.certifications?.map((cert) => (
-                      <div key={cert.id} className="rounded-xl border border-slate-700/80 bg-slate-950/60 p-3.5 space-y-2">
-                        <div className="flex items-center justify-between">
+                      <div key={cert.id} className="rounded-xl border border-slate-800 bg-slate-900/60 p-3.5 space-y-2.5">
+                        <div className="flex items-center justify-between gap-2">
                           <input
                             type="text"
                             value={cert.name || ""}
                             onChange={(e) => updateCertification(cert.id, "name", e.target.value)}
                             placeholder="e.g. AWS Certified Solutions Architect"
-                            className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-blue-500 outline-none mr-2 font-semibold"
+                            className="flex-1 rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 font-semibold"
                           />
                           <button
                             type="button"
                             onClick={() => deleteCertification(cert.id)}
-                            className="text-xs text-red-400 hover:text-red-300 cursor-pointer"
+                            className="text-xs font-medium text-rose-400 hover:text-rose-300 cursor-pointer transition"
                           >
                             Remove
                           </button>
@@ -1187,14 +1259,14 @@ export default function ResumeBuilderSection({
                             value={cert.issuer || ""}
                             onChange={(e) => updateCertification(cert.id, "issuer", e.target.value)}
                             placeholder="Issuer (e.g. Amazon Web Services)"
-                            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1 text-xs text-white focus:border-blue-500 outline-none"
+                            className="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                           />
                           <input
                             type="text"
                             value={cert.issueDate || ""}
                             onChange={(e) => updateCertification(cert.id, "issueDate", e.target.value)}
                             placeholder="Year / Date (e.g. 2023)"
-                            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1 text-xs text-white focus:border-blue-500 outline-none"
+                            className="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                           />
                         </div>
                       </div>
@@ -1202,7 +1274,7 @@ export default function ResumeBuilderSection({
                     <button
                       type="button"
                       onClick={addCertification}
-                      className="w-full py-2 rounded-xl border border-dashed border-slate-700 text-xs font-semibold text-blue-400 hover:bg-slate-900 transition cursor-pointer"
+                      className="w-full py-2.5 rounded-xl border border-dashed border-slate-700 bg-slate-900/40 text-xs font-semibold text-blue-400 hover:bg-slate-900 hover:border-blue-500 transition cursor-pointer"
                     >
                       + Add Certification
                     </button>
@@ -1211,33 +1283,36 @@ export default function ResumeBuilderSection({
               </div>
 
               {/* Section 8: Achievements */}
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 overflow-hidden">
+              <div className="rounded-2xl border border-slate-800 bg-slate-950/60 overflow-hidden transition">
                 <button
                   type="button"
                   onClick={() => setActiveAccordion(activeAccordion === "achievements" ? "" : "achievements")}
-                  className="w-full flex items-center justify-between p-4 text-left font-semibold text-white hover:bg-slate-800/50 transition cursor-pointer"
+                  className="w-full flex items-center justify-between p-4 text-left text-sm font-semibold text-white hover:bg-slate-800/50 transition cursor-pointer"
                 >
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2.5">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-blue-950 text-blue-400 text-xs font-bold border border-blue-500/30">8</span>
                     Honors & Achievements ({resumeData.achievements?.length || 0})
                   </span>
-                  <span className="text-slate-400">{activeAccordion === "achievements" ? "−" : "+"}</span>
+                  <svg className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${activeAccordion === "achievements" ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                  </svg>
                 </button>
                 {activeAccordion === "achievements" && (
-                  <div className="p-4 pt-0 border-t border-slate-800/80 space-y-3">
+                  <div className="p-4 border-t border-slate-800/80 space-y-3">
                     {resumeData.achievements?.map((ach) => (
-                      <div key={ach.id} className="rounded-xl border border-slate-700/80 bg-slate-950/60 p-3.5 space-y-2">
-                        <div className="flex items-center justify-between">
+                      <div key={ach.id} className="rounded-xl border border-slate-800 bg-slate-900/60 p-3.5 space-y-2.5">
+                        <div className="flex items-center justify-between gap-2">
                           <input
                             type="text"
                             value={ach.title || ""}
                             onChange={(e) => updateAchievement(ach.id, "title", e.target.value)}
                             placeholder="e.g. 1st Place Winner - Hackathon"
-                            className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-blue-500 outline-none mr-2 font-semibold"
+                            className="flex-1 rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 font-semibold"
                           />
                           <button
                             type="button"
                             onClick={() => deleteAchievement(ach.id)}
-                            className="text-xs text-red-400 hover:text-red-300 cursor-pointer"
+                            className="text-xs font-medium text-rose-400 hover:text-rose-300 cursor-pointer transition"
                           >
                             Remove
                           </button>
@@ -1248,14 +1323,14 @@ export default function ResumeBuilderSection({
                             value={ach.issuer || ""}
                             onChange={(e) => updateAchievement(ach.id, "issuer", e.target.value)}
                             placeholder="Organization / Context"
-                            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1 text-xs text-white focus:border-blue-500 outline-none"
+                            className="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                           />
                           <input
                             type="text"
                             value={ach.year || ""}
                             onChange={(e) => updateAchievement(ach.id, "year", e.target.value)}
                             placeholder="Year"
-                            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1 text-xs text-white focus:border-blue-500 outline-none"
+                            className="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                           />
                         </div>
                         <input
@@ -1263,14 +1338,14 @@ export default function ResumeBuilderSection({
                           value={ach.description || ""}
                           onChange={(e) => updateAchievement(ach.id, "description", e.target.value)}
                           placeholder="Brief description of the accomplishment"
-                          className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1 text-xs text-white focus:border-blue-500 outline-none"
+                          className="w-full rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                         />
                       </div>
                     ))}
                     <button
                       type="button"
                       onClick={addAchievement}
-                      className="w-full py-2 rounded-xl border border-dashed border-slate-700 text-xs font-semibold text-blue-400 hover:bg-slate-900 transition cursor-pointer"
+                      className="w-full py-2.5 rounded-xl border border-dashed border-slate-700 bg-slate-900/40 text-xs font-semibold text-blue-400 hover:bg-slate-900 hover:border-blue-500 transition cursor-pointer"
                     >
                       + Add Achievement
                     </button>
@@ -1283,8 +1358,8 @@ export default function ResumeBuilderSection({
 
           {/* LIVE PREVIEW COLUMN */}
           {(viewMode === "split" || viewMode === "preview") && (
-            <div className={`${viewMode === "split" ? "lg:col-span-6" : "lg:col-span-12"} sticky top-6`}>
-              <div className="rounded-2xl border border-slate-700 bg-slate-950 p-2 sm:p-4 shadow-2xl">
+            <div className={`${viewMode === "split" ? "lg:col-span-6" : "lg:col-span-12"} lg:sticky lg:top-20`}>
+              <div className="rounded-2xl border border-slate-800 bg-slate-950 p-2 sm:p-4 shadow-2xl">
                 
                 {/* Live Preview Header bar */}
                 <div className="flex items-center justify-between px-3 py-2 border-b border-slate-800 text-xs text-slate-400 mb-3">

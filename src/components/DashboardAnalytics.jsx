@@ -59,73 +59,94 @@ export default function DashboardAnalytics({
       return null;
     }
 
-    const total = resumeHistory.length;
-    let latestAts = null;
-    let totalAts = 0;
-    let atsCount = 0;
-    let bestMatch = 0;
-    const uniqueSkills = new Set();
-    const trends = [];
+    const scored = resumeHistory.filter((r) => r.atsScore != null && r.atsScore > 0);
+    const matched = resumeHistory.filter((r) => r.matchPercentage != null && r.matchPercentage > 0);
 
-    for (const r of resumeHistory) {
-      if (r.atsScore != null) {
-        if (latestAts == null) latestAts = r.atsScore;
-        totalAts += r.atsScore;
-        atsCount++;
-      }
-      if (r.matchPercentage != null && r.matchPercentage > bestMatch) {
-        bestMatch = r.matchPercentage;
-      }
-      if (r.skills) {
-        r.skills.split(",").forEach((s) => {
-          const t = s.trim();
-          if (t) uniqueSkills.add(t);
-        });
-      }
-    }
+    const totalResumesAnalyzed = resumeHistory.length;
+    const latestAtsScore = scored.length > 0 ? scored[0].atsScore : null;
+    const averageAtsScore =
+      scored.length > 0
+        ? Math.round(scored.reduce((acc, curr) => acc + curr.atsScore, 0) / scored.length)
+        : null;
+    const bestMatchPercentage =
+      matched.length > 0
+        ? Math.max(...matched.map((r) => r.matchPercentage))
+        : 0;
 
-    for (let i = Math.min(10, resumeHistory.length) - 1; i >= 0; i--) {
-      const r = resumeHistory[i];
-      trends.push({
+    const scoreTrends = resumeHistory
+      .slice(0, 10)
+      .map((r) => ({
         id: r.id,
         resumeName: r.resumeName,
         atsScore: r.atsScore,
         matchPercentage: r.matchPercentage,
         createdAt: r.createdAt,
-      });
-    }
+      }));
 
     return {
-      totalResumesAnalyzed: total,
-      latestAtsScore: latestAts,
-      averageAtsScore: atsCount > 0 ? Math.round(totalAts / atsCount) : null,
-      bestMatchPercentage: bestMatch,
-      totalUniqueSkills: uniqueSkills.size,
-      scoreTrends: trends,
-      recentActivity: resumeHistory.slice(0, 10),
+      totalResumesAnalyzed,
+      latestAtsScore,
+      averageAtsScore,
+      bestMatchPercentage,
+      scoreTrends,
+      recentActivity: resumeHistory.slice(0, 8),
     };
   }, [resumeHistory]);
 
   const analyticsData = serverAnalytics || derivedStats;
 
-  // Score color helper
-  const getScoreTheme = (val) => {
-    if (val == null) return { text: "text-slate-400", bg: "bg-slate-800", border: "border-slate-700" };
-    if (val >= 80) return { text: "text-emerald-400", bg: "bg-emerald-950/60", border: "border-emerald-500/40" };
-    if (val >= 65) return { text: "text-blue-400", bg: "bg-blue-950/60", border: "border-blue-500/40" };
-    if (val >= 50) return { text: "text-amber-400", bg: "bg-amber-950/60", border: "border-amber-500/40" };
-    return { text: "text-red-400", bg: "bg-red-950/60", border: "border-red-500/40" };
+  const getScoreTheme = (score) => {
+    if (score == null) {
+      return {
+        text: "text-slate-400",
+        border: "border-slate-800",
+        bg: "bg-slate-900/60",
+        progress: "bg-slate-600",
+      };
+    }
+    if (score >= 80) {
+      return {
+        text: "text-emerald-400",
+        border: "border-emerald-500/30",
+        bg: "bg-emerald-950/20",
+        progress: "bg-emerald-500",
+      };
+    }
+    if (score >= 65) {
+      return {
+        text: "text-blue-400",
+        border: "border-blue-500/30",
+        bg: "bg-blue-950/20",
+        progress: "bg-blue-500",
+      };
+    }
+    if (score >= 50) {
+      return {
+        text: "text-amber-400",
+        border: "border-amber-500/30",
+        bg: "bg-amber-950/20",
+        progress: "bg-amber-500",
+      };
+    }
+    return {
+      text: "text-rose-400",
+      border: "border-rose-500/30",
+      bg: "bg-rose-950/20",
+      progress: "bg-rose-500",
+    };
   };
 
   // Logged-out state
   if (!isAuthenticated) {
     return (
-      <section id="analytics-section" className="mx-auto mt-12 max-w-6xl px-6">
-        <div className="rounded-3xl border border-dashed border-slate-700 bg-slate-900/40 p-8 sm:p-12 text-center backdrop-blur">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-950/80 text-xs font-bold text-blue-400 mb-4 border border-blue-500/30 uppercase tracking-wider">
-            Metrics
+      <section id="analytics-section" className="mx-auto mt-14 max-w-6xl px-6">
+        <div className="rounded-3xl border border-dashed border-slate-800 bg-slate-900/40 p-8 sm:p-12 text-center backdrop-blur-xl">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-950/80 text-blue-400 mb-4 border border-blue-500/30 shadow-lg shadow-blue-950/40">
+            <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
           </div>
-          <h2 className="text-2xl font-bold text-white sm:text-3xl">Candidate Dashboard & Analytics</h2>
+          <h2 className="text-2xl font-bold text-white tracking-tight sm:text-3xl">Candidate Dashboard & Analytics</h2>
           <p className="mx-auto mt-3 max-w-lg text-sm text-slate-400 leading-relaxed">
             Sign in to track your personal ATS compatibility progression, job description match benchmarks, score evolution trends, and private resume history.
           </p>
@@ -133,9 +154,9 @@ export default function DashboardAnalytics({
             <button
               type="button"
               onClick={onOpenAuthModal}
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/40 transition hover:bg-blue-500 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/40 transition hover:from-blue-500 hover:to-indigo-500 cursor-pointer active:scale-[0.98]"
             >
-              Sign In to View Your Analytics
+              <span>Sign In to View Your Analytics</span>
             </button>
           </div>
         </div>
@@ -155,23 +176,25 @@ export default function DashboardAnalytics({
   const bestMatchTheme = getScoreTheme(bestMatch);
 
   return (
-    <section id="analytics-section" className="mx-auto mt-12 max-w-6xl px-6">
-      <div className="rounded-3xl border border-slate-800 bg-slate-950 p-6 shadow-2xl sm:p-8 backdrop-blur">
+    <section id="analytics-section" className="mx-auto mt-14 max-w-6xl px-6">
+      <div className="rounded-3xl border border-slate-800 bg-slate-950 p-6 shadow-2xl shadow-black/40 sm:p-8 backdrop-blur-xl">
         {/* Header bar */}
         <div className="flex flex-col gap-4 border-b border-slate-800 pb-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-950 text-blue-400 text-xs font-bold border border-blue-500/30 uppercase">
-                ATS
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-950/80 text-blue-400 border border-blue-500/30">
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
               </span>
-              <h2 className="text-2xl font-bold text-white sm:text-3xl">
+              <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
                 Analytics Dashboard
               </h2>
               <span className="rounded-full bg-blue-950 px-3 py-0.5 text-xs font-semibold text-blue-300 border border-blue-500/40">
                 @{currentUser?.username}
               </span>
             </div>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-xs sm:text-sm text-slate-400">
               Personalized resume performance metrics, ATS score trends, and job alignment tracking.
             </p>
           </div>
@@ -182,21 +205,27 @@ export default function DashboardAnalytics({
               onClick={refreshAnalytics}
               disabled={isLoading}
               title="Refresh dashboard metrics"
-              className="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white cursor-pointer active:scale-[0.98] disabled:opacity-50"
             >
-              {isLoading ? "Refreshing..." : "Refresh"}
+              <svg className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>{isLoading ? "Refreshing..." : "Refresh"}</span>
             </button>
             <a
               href="#resume-upload"
-              className="rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-blue-950/40 transition hover:bg-blue-500 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-blue-950/40 transition hover:from-blue-500 hover:to-indigo-500 cursor-pointer active:scale-[0.98]"
             >
-              Upload Resume
+              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              <span>Upload Resume</span>
             </a>
           </div>
         </div>
 
         {fetchError && (
-          <div className="mt-4 rounded-xl border border-red-500/40 bg-red-950/40 p-3 text-xs text-red-300">
+          <div className="mt-4 rounded-xl border border-rose-500/40 bg-rose-950/40 p-3 text-xs text-rose-300">
             {fetchError}
           </div>
         )}
@@ -204,16 +233,18 @@ export default function DashboardAnalytics({
         {/* Empty state when user has 0 saved resumes */}
         {totalResumes === 0 ? (
           <div className="mt-8 rounded-2xl border border-dashed border-slate-800 bg-slate-900/30 p-10 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-950/50 text-xs font-bold text-blue-400 mb-3 uppercase tracking-wider">
-              Start
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-950/60 text-blue-400 mb-3 border border-blue-500/30">
+              <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
             </div>
-            <h3 className="text-lg font-bold text-white">No Resumes Analyzed Yet</h3>
+            <h3 className="text-lg font-bold text-white tracking-tight">No Resumes Analyzed Yet</h3>
             <p className="mx-auto mt-2 max-w-md text-sm text-slate-400 leading-relaxed">
               Upload your first PDF resume above to evaluate ATS compatibility, track your scores, and generate improvement suggestions.
             </p>
             <a
               href="#resume-upload"
-              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-blue-950/40 transition hover:bg-blue-500"
+              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-blue-950/40 transition hover:from-blue-500 hover:to-indigo-500 active:scale-[0.98]"
             >
               Upload Your First Resume
             </a>
@@ -223,7 +254,7 @@ export default function DashboardAnalytics({
             {/* Top 4 KPI Analytics Cards */}
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {/* Total Resumes */}
-              <div className="rounded-2xl border border-blue-900/40 bg-blue-950/20 p-5 text-left">
+              <div className="rounded-2xl border border-blue-900/40 bg-blue-950/20 p-5 text-left transition hover:border-blue-700/50">
                 <div className="flex items-center justify-between text-slate-400">
                   <span className="text-xs font-semibold uppercase tracking-wider">Total Resumes</span>
                   <span className="text-xs font-bold uppercase tracking-wider text-blue-400">Total</span>
@@ -238,7 +269,7 @@ export default function DashboardAnalytics({
               </div>
 
               {/* Latest ATS Score */}
-              <div className={`rounded-2xl border ${latestTheme.border} ${latestTheme.bg} p-5 text-left`}>
+              <div className={`rounded-2xl border ${latestTheme.border} ${latestTheme.bg} p-5 text-left transition hover:border-slate-600`}>
                 <div className="flex items-center justify-between text-slate-400">
                   <span className="text-xs font-semibold uppercase tracking-wider">Latest ATS Score</span>
                   <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">Score</span>
@@ -261,7 +292,7 @@ export default function DashboardAnalytics({
               </div>
 
               {/* Average ATS Score */}
-              <div className={`rounded-2xl border ${avgTheme.border} ${avgTheme.bg} p-5 text-left`}>
+              <div className={`rounded-2xl border ${avgTheme.border} ${avgTheme.bg} p-5 text-left transition hover:border-slate-600`}>
                 <div className="flex items-center justify-between text-slate-400">
                   <span className="text-xs font-semibold uppercase tracking-wider">Average ATS Score</span>
                   <span className="text-xs font-bold uppercase tracking-wider text-indigo-400">Average</span>
@@ -278,7 +309,7 @@ export default function DashboardAnalytics({
               </div>
 
               {/* Best Job Match */}
-              <div className={`rounded-2xl border ${bestMatchTheme.border} ${bestMatchTheme.bg} p-5 text-left`}>
+              <div className={`rounded-2xl border ${bestMatchTheme.border} ${bestMatchTheme.bg} p-5 text-left transition hover:border-slate-600`}>
                 <div className="flex items-center justify-between text-slate-400">
                   <span className="text-xs font-semibold uppercase tracking-wider">Best Job Match</span>
                   <span className="text-xs font-bold uppercase tracking-wider text-amber-400">Match</span>
@@ -350,7 +381,7 @@ export default function DashboardAnalytics({
                         </div>
 
                         {/* Progress track */}
-                        <div className="relative h-3 w-full rounded-full bg-slate-800/80 overflow-hidden">
+                        <div className="relative h-2.5 w-full rounded-full bg-slate-800/80 overflow-hidden">
                           {/* 75-point benchmark vertical line */}
                           <div
                             className="absolute top-0 bottom-0 w-0.5 bg-slate-600/80 z-10"
@@ -366,7 +397,7 @@ export default function DashboardAnalytics({
                                   ? "bg-gradient-to-r from-blue-600 to-blue-400"
                                   : score >= 50
                                   ? "bg-gradient-to-r from-amber-600 to-amber-400"
-                                  : "bg-gradient-to-r from-red-600 to-red-400"
+                                  : "bg-gradient-to-r from-rose-600 to-rose-400"
                               }`}
                               style={{ width: `${Math.min(100, Math.max(5, score))}%` }}
                             />
@@ -436,7 +467,7 @@ export default function DashboardAnalytics({
                             {skills.slice(0, 5).map((skill) => (
                               <span
                                 key={skill}
-                                className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300"
+                                className="rounded-md bg-slate-800/90 border border-slate-700/60 px-2 py-0.5 text-[11px] text-slate-300"
                               >
                                 {skill}
                               </span>
@@ -455,7 +486,7 @@ export default function DashboardAnalytics({
                           <button
                             type="button"
                             onClick={() => onDeleteResume(r.id)}
-                            className="rounded-lg border border-red-500/30 bg-red-950/20 px-3 py-1.5 text-xs font-medium text-red-400 hover:bg-red-900/40 hover:text-red-300 transition cursor-pointer"
+                            className="rounded-lg border border-rose-500/30 bg-rose-950/20 px-3 py-1.5 text-xs font-medium text-rose-300 hover:bg-rose-900/40 hover:text-white transition cursor-pointer"
                           >
                             Delete
                           </button>

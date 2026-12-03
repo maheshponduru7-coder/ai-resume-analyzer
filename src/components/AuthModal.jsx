@@ -108,19 +108,19 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, apiBaseUrl }
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md transition-opacity duration-200"
       role="dialog"
       aria-modal="true"
       onClick={handleClose}
     >
       <div
-        className="w-full max-w-md rounded-3xl border border-slate-700 bg-slate-900 p-7 shadow-2xl shadow-blue-950/40"
+        className="w-full max-w-md rounded-3xl border border-slate-800 bg-slate-900/95 p-6 sm:p-8 shadow-2xl shadow-blue-950/50 backdrop-blur-xl transition-all duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div className="flex items-center justify-between pb-4 border-b border-slate-800/80">
           <div>
-            <h2 className="text-2xl font-bold text-white">
+            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
               {mode === "login" ? "Welcome Back" : "Create Account"}
             </h2>
             <p className="mt-1 text-xs text-slate-400">
@@ -130,11 +130,14 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, apiBaseUrl }
             </p>
           </div>
           <button
+            type="button"
             onClick={handleClose}
-            className="rounded-full p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
-            aria-label="Close"
+            className="rounded-xl p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white cursor-pointer"
+            aria-label="Close modal"
           >
-            X
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
           </button>
         </div>
 
@@ -146,9 +149,9 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, apiBaseUrl }
               setMode("login");
               setError("");
             }}
-            className={`flex-1 rounded-lg py-2 text-sm font-semibold transition ${
+            className={`flex-1 rounded-lg py-2 text-xs sm:text-sm font-semibold transition cursor-pointer ${
               mode === "login"
-                ? "bg-blue-600 text-white shadow"
+                ? "bg-blue-600 text-white shadow-sm"
                 : "text-slate-400 hover:text-white"
             }`}
           >
@@ -160,9 +163,9 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, apiBaseUrl }
               setMode("signup");
               setError("");
             }}
-            className={`flex-1 rounded-lg py-2 text-sm font-semibold transition ${
+            className={`flex-1 rounded-lg py-2 text-xs sm:text-sm font-semibold transition cursor-pointer ${
               mode === "signup"
-                ? "bg-blue-600 text-white shadow"
+                ? "bg-blue-600 text-white shadow-sm"
                 : "text-slate-400 hover:text-white"
             }`}
           >
@@ -172,7 +175,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, apiBaseUrl }
 
         {/* Error notification */}
         {error && (
-          <div className="mt-4 rounded-xl border border-red-500/40 bg-red-950/40 p-3 text-sm text-red-300">
+          <div className="mt-4 rounded-xl border border-rose-500/40 bg-rose-950/40 p-3 text-xs sm:text-sm text-rose-300">
             Error: {error}
           </div>
         )}
@@ -192,7 +195,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, apiBaseUrl }
                   placeholder="e.g. mahesh"
                   required
                   autoFocus
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                  className="mt-1 w-full rounded-xl border border-slate-700/80 bg-slate-950/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
 
@@ -206,7 +209,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, apiBaseUrl }
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   required
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                  className="mt-1 w-full rounded-xl border border-slate-700/80 bg-slate-950/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
             </>
@@ -222,7 +225,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, apiBaseUrl }
                 placeholder="Enter your username or email"
                 required
                 autoFocus
-                className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                className="mt-1 w-full rounded-xl border border-slate-700/80 bg-slate-950/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
               />
             </div>
           )}
@@ -237,22 +240,30 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, apiBaseUrl }
               onChange={(e) => setPassword(e.target.value)}
               placeholder={mode === "signup" ? "At least 6 characters" : "Enter your password"}
               required
-              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+              className="mt-1 w-full rounded-xl border border-slate-700/80 bg-slate-950/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="mt-2 w-full rounded-xl bg-blue-600 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/40 transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-2 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/40 transition hover:from-blue-500 hover:to-indigo-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
           >
-            {loading
-              ? mode === "login"
-                ? "Signing In..."
-                : "Creating Account..."
-              : mode === "login"
-              ? "Sign In"
-              : "Create Account"}
+            {loading && (
+              <svg className="h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
+              </svg>
+            )}
+            <span>
+              {loading
+                ? mode === "login"
+                  ? "Signing In..."
+                  : "Creating Account..."
+                : mode === "login"
+                ? "Sign In"
+                : "Create Account"}
+            </span>
           </button>
         </form>
 
@@ -267,7 +278,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, apiBaseUrl }
                   setMode("signup");
                   setError("");
                 }}
-                className="font-semibold text-blue-400 hover:underline"
+                className="font-semibold text-blue-400 hover:text-blue-300 hover:underline cursor-pointer"
               >
                 Sign up now
               </button>
@@ -281,7 +292,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, apiBaseUrl }
                   setMode("login");
                   setError("");
                 }}
-                className="font-semibold text-blue-400 hover:underline"
+                className="font-semibold text-blue-400 hover:text-blue-300 hover:underline cursor-pointer"
               >
                 Sign in
               </button>

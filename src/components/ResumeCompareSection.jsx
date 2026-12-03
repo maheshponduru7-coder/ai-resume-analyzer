@@ -200,21 +200,23 @@ export default function ResumeCompareSection({
   };
 
   return (
-    <section id="compare-section" className="mx-auto mt-14 max-w-6xl px-6">
-      <div className="rounded-3xl border border-indigo-500/30 bg-slate-950 p-6 shadow-2xl sm:p-8 backdrop-blur">
+    <section id="compare-section" className="mx-auto mt-14 max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 shadow-2xl sm:p-8 backdrop-blur-xl">
         {/* Section Header */}
-        <div className="flex flex-col gap-3 border-b border-slate-800 pb-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-b border-slate-800/80 pb-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-950 text-indigo-400 text-xs font-bold border border-indigo-500/30 uppercase">
-                Diff
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-950/80 text-indigo-400 border border-indigo-500/30">
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                </svg>
               </span>
-              <h2 className="text-2xl font-bold text-white sm:text-3xl">Resume Version Comparison</h2>
-              <span className="rounded-full bg-indigo-950 px-3 py-0.5 text-xs font-semibold text-indigo-300 border border-indigo-500/40">
+              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Resume Version Comparison</h2>
+              <span className="rounded-full bg-indigo-950/80 px-3 py-0.5 text-xs font-semibold text-indigo-300 border border-indigo-500/40">
                 Side-by-Side Diff
               </span>
             </div>
-            <p className="mt-2 text-sm text-slate-400">
+            <p className="mt-2 text-sm text-slate-400 leading-relaxed">
               Compare an older version of your resume against an updated version to track ATS score evolution, newly added skills, resolved section warnings, and verb impact.
             </p>
           </div>
@@ -223,8 +225,11 @@ export default function ResumeCompareSection({
             <button
               type="button"
               onClick={handleReset}
-              className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white cursor-pointer self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-medium text-slate-300 transition hover:bg-slate-700 hover:text-white active:scale-[0.98] cursor-pointer self-start sm:self-auto"
             >
+              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
               Clear Comparison
             </button>
           )}
@@ -232,19 +237,24 @@ export default function ResumeCompareSection({
 
         {/* Error notification */}
         {compareError && (
-          <div className="mt-6 rounded-2xl border border-red-500/40 bg-red-950/40 p-4 text-sm text-red-300">
-            <p className="font-semibold">Comparison Notice</p>
-            <p className="mt-1">{compareError}</p>
+          <div className="mt-6 flex items-start gap-3 rounded-2xl border border-rose-500/40 bg-rose-950/40 p-4 text-sm text-rose-300">
+            <svg className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div>
+              <p className="font-semibold">Comparison Notice</p>
+              <p className="mt-1 text-xs">{compareError}</p>
+            </div>
           </div>
         )}
 
         {/* Two-Column Upload Workspace */}
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Version 1: Original Resume */}
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 text-left">
+          <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-5 text-left transition hover:border-slate-700">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <div className="flex items-center gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-300">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-300 border border-slate-700">
                   v1
                 </span>
                 <h3 className="font-semibold text-white">Original / Previous Resume</h3>
@@ -253,7 +263,7 @@ export default function ResumeCompareSection({
                 <button
                   type="button"
                   onClick={useCurrentAsOld}
-                  className="rounded-lg bg-blue-950 px-2.5 py-1 text-xs font-medium text-blue-300 hover:bg-blue-900 transition border border-blue-500/30 cursor-pointer"
+                  className="rounded-lg bg-blue-950/80 px-2.5 py-1 text-xs font-medium text-blue-300 hover:bg-blue-900/60 hover:text-white transition border border-blue-500/30 active:scale-[0.98] cursor-pointer"
                 >
                   Use Dashboard Resume
                 </button>
@@ -263,14 +273,18 @@ export default function ResumeCompareSection({
             <div className="mt-4">
               <label
                 htmlFor="compare-old-resume"
-                className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-700 bg-slate-950/40 p-6 text-center hover:border-indigo-500/60 transition cursor-pointer"
+                className="group flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-700/80 bg-slate-900/40 p-6 text-center hover:border-blue-500/60 hover:bg-slate-900/70 transition cursor-pointer"
               >
-                <div className="text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">PDF File</div>
-                <p className="text-sm font-medium text-white">
+                <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-slate-800 text-slate-300 border border-slate-700 group-hover:text-blue-400 transition">
+                  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                  </svg>
+                </div>
+                <p className="text-sm font-medium text-white truncate max-w-full px-2">
                   {oldResumeName || "Upload Original Resume PDF"}
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
-                  {oldFile ? `${(oldFile.size / 1024).toFixed(1)} KB` : "Drag and drop or click to browse PDF"}
+                  {oldFile ? `${(oldFile.size / 1024).toFixed(1)} KB` : "Click to browse PDF resume"}
                 </p>
                 <input
                   id="compare-old-resume"
@@ -282,9 +296,10 @@ export default function ResumeCompareSection({
               </label>
 
               {oldResumeText && (
-                <div className="mt-3 flex items-center justify-between text-xs text-slate-400 bg-slate-950/60 rounded-lg p-2.5 border border-slate-800">
-                  <span>
-                    Text extracted: <strong>{oldResumeText.split(/\s+/).length}</strong> words
+                <div className="mt-3 flex items-center justify-between text-xs text-slate-300 bg-slate-900/80 rounded-xl px-3.5 py-2.5 border border-slate-800">
+                  <span className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                    Text extracted: <strong className="text-white">{oldResumeText.split(/\s+/).length}</strong> words
                   </span>
                   <button
                     type="button"
@@ -293,7 +308,7 @@ export default function ResumeCompareSection({
                       setOldResumeText("");
                       setOldResumeName("");
                     }}
-                    className="text-red-400 hover:text-red-300"
+                    className="text-rose-400 hover:text-rose-300 font-medium cursor-pointer transition"
                   >
                     Remove
                   </button>
@@ -303,9 +318,9 @@ export default function ResumeCompareSection({
           </div>
 
           {/* Version 2: Updated Resume */}
-          <div className="rounded-2xl border border-indigo-500/30 bg-slate-900/60 p-5 text-left">
+          <div className="rounded-2xl border border-indigo-500/30 bg-slate-950/60 p-5 text-left transition hover:border-indigo-500/50">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5">
                 <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-950 text-xs font-bold text-indigo-400 border border-indigo-500/40">
                   v2
                 </span>
@@ -315,7 +330,7 @@ export default function ResumeCompareSection({
                 <button
                   type="button"
                   onClick={useCurrentAsNew}
-                  className="rounded-lg bg-indigo-950 px-2.5 py-1 text-xs font-medium text-indigo-300 hover:bg-indigo-900 transition border border-indigo-500/30 cursor-pointer"
+                  className="rounded-lg bg-indigo-950/80 px-2.5 py-1 text-xs font-medium text-indigo-300 hover:bg-indigo-900/60 hover:text-white transition border border-indigo-500/30 active:scale-[0.98] cursor-pointer"
                 >
                   Use Dashboard Resume
                 </button>
@@ -325,14 +340,18 @@ export default function ResumeCompareSection({
             <div className="mt-4">
               <label
                 htmlFor="compare-new-resume"
-                className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-indigo-500/40 bg-slate-950/40 p-6 text-center hover:border-indigo-400 transition cursor-pointer"
+                className="group flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-indigo-500/40 bg-slate-900/40 p-6 text-center hover:border-indigo-400 hover:bg-slate-900/70 transition cursor-pointer"
               >
-                <div className="text-xs font-semibold text-indigo-400 mb-2 uppercase tracking-wider">Updated PDF</div>
-                <p className="text-sm font-medium text-white">
+                <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-950/80 text-indigo-400 border border-indigo-500/30 group-hover:text-indigo-300 transition">
+                  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                  </svg>
+                </div>
+                <p className="text-sm font-medium text-white truncate max-w-full px-2">
                   {newResumeName || "Upload Updated Resume PDF"}
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
-                  {newFile ? `${(newFile.size / 1024).toFixed(1)} KB` : "Drag and drop or click to browse PDF"}
+                  {newFile ? `${(newFile.size / 1024).toFixed(1)} KB` : "Click to browse PDF resume"}
                 </p>
                 <input
                   id="compare-new-resume"
@@ -344,9 +363,10 @@ export default function ResumeCompareSection({
               </label>
 
               {newResumeText && (
-                <div className="mt-3 flex items-center justify-between text-xs text-slate-400 bg-slate-950/60 rounded-lg p-2.5 border border-slate-800">
-                  <span>
-                    Text extracted: <strong>{newResumeText.split(/\s+/).length}</strong> words
+                <div className="mt-3 flex items-center justify-between text-xs text-slate-300 bg-slate-900/80 rounded-xl px-3.5 py-2.5 border border-slate-800">
+                  <span className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                    Text extracted: <strong className="text-white">{newResumeText.split(/\s+/).length}</strong> words
                   </span>
                   <button
                     type="button"
@@ -355,7 +375,7 @@ export default function ResumeCompareSection({
                       setNewResumeText("");
                       setNewResumeName("");
                     }}
-                    className="text-red-400 hover:text-red-300"
+                    className="text-rose-400 hover:text-rose-300 font-medium cursor-pointer transition"
                   >
                     Remove
                   </button>
@@ -366,11 +386,11 @@ export default function ResumeCompareSection({
         </div>
 
         {/* Optional Job Description Input */}
-        <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-900/40 p-5 text-left">
+        <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-950/60 p-5 text-left">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <h3 className="font-semibold text-white flex items-center gap-2">
-                Optional: Target Job Description for Keyword Comparison
+              <h3 className="text-sm font-semibold text-white flex items-center gap-2">
+                Target Job Description (Optional)
               </h3>
               <p className="text-xs text-slate-400 mt-0.5">
                 Paste a target job posting to compare how effectively each version matches required keywords and skills.
@@ -380,7 +400,7 @@ export default function ResumeCompareSection({
               <button
                 type="button"
                 onClick={useCurrentJobDesc}
-                className="rounded-lg bg-blue-950 px-3 py-1.5 text-xs font-medium text-blue-300 hover:bg-blue-900 transition border border-blue-500/30 cursor-pointer self-start sm:self-auto"
+                className="rounded-lg bg-blue-950/80 px-3 py-1.5 text-xs font-medium text-blue-300 hover:bg-blue-900/60 hover:text-white transition border border-blue-500/30 active:scale-[0.98] cursor-pointer self-start sm:self-auto"
               >
                 Copy from Job Match
               </button>
@@ -392,7 +412,7 @@ export default function ResumeCompareSection({
             onChange={(e) => setJobDescription(e.target.value)}
             placeholder="Paste target job description here (optional)..."
             rows="3"
-            className="mt-3 w-full resize-none rounded-xl border border-slate-700 bg-slate-950 p-3 text-xs text-white placeholder-slate-500 outline-none focus:border-indigo-500 transition"
+            className="mt-3 w-full resize-none rounded-xl border border-slate-700/80 bg-slate-900 p-3.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
           />
         </div>
 
@@ -402,11 +422,11 @@ export default function ResumeCompareSection({
             type="button"
             onClick={handleCompare}
             disabled={isComparing || !oldResumeText || !newResumeText}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-600 px-8 py-3.5 font-bold text-white shadow-xl shadow-indigo-950/40 transition hover:from-indigo-500 hover:to-blue-500 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer text-base"
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-600 px-8 py-3 text-sm font-semibold text-white shadow-xl shadow-indigo-950/40 transition hover:from-indigo-500 hover:to-blue-500 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
           >
             {isComparing ? (
               <>
-                <svg className="h-5 w-5 animate-spin" fill="none" viewBox="0 0 24 24">
+                <svg className="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
                 </svg>
@@ -414,6 +434,9 @@ export default function ResumeCompareSection({
               </>
             ) : (
               <>
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
                 <span>Compare Resume Versions</span>
               </>
             )}
@@ -674,7 +697,7 @@ export default function ResumeCompareSection({
                   {compareResult.newlyDetectedSections && compareResult.newlyDetectedSections.length > 0 && (
                     <div className="rounded-xl bg-blue-950/30 border border-blue-500/30 p-3">
                       <p className="text-xs font-bold text-blue-400">
-                        + Newly Introduced Sections:
+                        Newly Introduced Sections
                       </p>
                       <div className="flex flex-wrap gap-1.5 mt-1.5">
                         {compareResult.newlyDetectedSections.map((sec) => (
@@ -689,7 +712,7 @@ export default function ResumeCompareSection({
                   {compareResult.remainingMissingSections && compareResult.remainingMissingSections.length > 0 ? (
                     <div className="rounded-xl bg-amber-950/30 border border-amber-500/30 p-3">
                       <p className="text-xs font-bold text-amber-400">
-                        Still Missing Sections:
+                        Still Missing Sections
                       </p>
                       <div className="flex flex-wrap gap-1.5 mt-1.5">
                         {compareResult.remainingMissingSections.map((sec) => (
@@ -772,14 +795,14 @@ export default function ResumeCompareSection({
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-red-500/30 bg-red-950/20 p-4">
-                    <p className="text-xs font-bold text-red-400 uppercase mb-2">
+                  <div className="rounded-xl border border-rose-500/30 bg-rose-950/20 p-4">
+                    <p className="text-xs font-bold text-rose-400 uppercase mb-2">
                       Still Missing Target Keywords ({compareResult.stillMissingKeywords?.length || 0})
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {compareResult.stillMissingKeywords && compareResult.stillMissingKeywords.length > 0 ? (
                         compareResult.stillMissingKeywords.slice(0, 8).map((kw) => (
-                          <span key={kw} className="rounded-md bg-red-900/50 px-2 py-0.5 text-xs text-red-300">
+                          <span key={kw} className="rounded-md bg-rose-900/50 px-2 py-0.5 text-xs text-rose-300">
                             {kw}
                           </span>
                         ))
@@ -800,8 +823,10 @@ export default function ResumeCompareSection({
                 </h4>
                 <ul className="space-y-2 text-sm text-emerald-200">
                   {compareResult.keyImprovements.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span className="text-emerald-400 font-bold shrink-0 text-xs">Success</span>
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <svg className="mt-1 h-4 w-4 shrink-0 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
+                      </svg>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -817,8 +842,10 @@ export default function ResumeCompareSection({
                 </h4>
                 <ul className="space-y-2 text-sm text-amber-200">
                   {compareResult.actionableSuggestions.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span className="text-amber-400 font-bold shrink-0 text-xs font-mono">-</span>
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <svg className="mt-1 h-4 w-4 shrink-0 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                      </svg>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -827,7 +854,7 @@ export default function ResumeCompareSection({
             )}
 
             {/* Disclaimer */}
-            <div className="mt-6 rounded-xl border border-slate-800 bg-slate-950 p-4 text-center text-xs text-slate-500">
+            <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-950/80 p-4 text-center text-xs text-slate-500">
               <p>{compareResult.disclaimer}</p>
             </div>
           </div>
